@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>r0whammer.dev — Projects and notes</title>
+  <meta name="description" content="I’m r0whammer. I build tools for exploring networks, managing NixOS machines and checking Rust code against formal proofs.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/icon.svg" width="24" height="24" alt="">r0whammer<span>.dev</span></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#notes">Notes</a>
+      <a href="https://github.com/r0whammer">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>r0whammer<span>.</span></h1>
+        <p>I build developer tools and write about systems programming. Lately I’ve been exploring network traffic, NixOS configuration, and formal verification in Rust.</p>
+      </div>
+      <img src="assets/stack.svg" alt="" width="340" height="240">
+    </div>
+    <section id="projects">
+      <h2>Selected projects</h2>
+      <a class="project" href="https://github.com/r0whammer/henna">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 17h6l4-12 7 22 5-15 3 5h5"/></svg>
+        <div><h3>Henna</h3><p>Explore traffic across 5,120 simulated devices in a native Windows app.</p></div>
+        <small>Blood</small>
+      </a>
+      <a class="project" href="https://github.com/r0whammer/haenix">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 14 7-14 7L2 9zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg>
+        <div><h3>Haenix</h3><p>Inspect NixOS settings and preview changes to machine configurations.</p></div>
+        <small>Blood / Nix</small>
+      </a>
+      <a class="project" href="https://github.com/r0whammer/lemmakit">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3H4v26h6M22 3h6v26h-6M9 16l5 5 9-11"/></svg>
+        <div><h3>LemmaKit</h3><p>Check whether Lean proofs still apply when the Rust code changes.</p></div>
+        <small>Rust / Lean</small>
+      </a>
+    </section>
+    <section id="notes">
+      <h2>Notes</h2>
+      <details>
+        <summary>What can an offline camera tell you?</summary>
+        <article>
+          <p>In <a href="https://github.com/r0whammer/henna">Henna’s demo</a>, open the Harbor camera <code>HB-CAM-017</code> and set the report time to 14:31. The preview service is stopped. Advance one minute and the camera goes offline. Now the service state reads <em>unknown</em>.</p>
+          <p>Why change the label? At 14:31 there’s an observation about the service. At 14:32 there’s only an observation about the camera’s reachability. The preview might have restarted during that minute.</p>
+          <p>Keeping the earlier reading in the history lets you answer two separate questions. What did we last see? What can we confirm right now?</p>
+        </article>
+      </details>
+    </section>
+  </main>
+  <footer><a href="https://github.com/r0whammer/r0whammer.dev">Site source ↗</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

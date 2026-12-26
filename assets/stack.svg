@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" fill="none" stroke="#67ffd2" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="12" height="12">
+      <circle cx="6" cy="6" r=".85" stroke="none" fill="#325458"/>
+    </pattern>
+    <pattern id="pins" patternUnits="userSpaceOnUse" width="8" height="12">
+      <path d="M2 1v9" stroke-width="3"/>
+    </pattern>
+    <g id="chip">
+      <path fill="#0b2528" d="M58 78v13l112 56 112-56V78"/>
+      <path fill="url(#pins)" transform="matrix(1 .5 0 1 66 83)" d="M0 0h96v11H0z"/>
+      <path fill="url(#pins)" transform="matrix(-1 .5 0 1 274 83)" d="M0 0h96v11H0z"/>
+      <path fill="#0e3032" d="m58 78 112-56 112 56-112 56z"/>
+      <path d="m74 78 96-48 96 48-96 48z"/>
+    </g>
+  </defs>
+  <path fill="url(#dots)" stroke="none" d="M0 0h340v240H0z"/>
+  <path opacity=".6" d="M14 64h12m-6-6v12m294 106h12m-6-6v12M20 176h22l32-16m246-96h-22l-32 16M170 6v228" stroke-dasharray="3 2"/>
+  <use href="#chip" y="72" opacity=".55"/>
+  <use href="#chip" y="36" opacity=".82"/>
+  <use href="#chip"/>
+  <g transform="matrix(1 .5 -1 .5 170 78)">
+    <rect x="-42" y="-42" width="84" height="84" fill="#09171c"/>
+    <rect x="-34" y="-34" width="68" height="68" fill="url(#dots)"/>
+    <path stroke-width="4" d="m-19-12 12 12-12 12M1 12h20"/>
+  </g>
+  <path d="M58 95v14m224-14v14M58 131v14m224-14v14m-112 5v16m0 20v16" stroke-dasharray="2 3"/>
+</svg>
