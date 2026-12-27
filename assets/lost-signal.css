@@ -1,0 +1,111 @@
+body {
+  min-height: 100svh;
+  padding-block: var(--gutter);
+  display: grid;
+  align-items: center;
+}
+.feature {
+  padding: var(--gutter);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.wordmark { width: min(13rem, 75%); height: auto }
+h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+h1 span {
+  display: block;
+  color: var(--link);
+  font-size: clamp(5rem, 11vw, 9rem);
+  line-height: 1;
+  letter-spacing: .045em;
+}
+.actions { align-items: center; margin-top: 1.5rem }
+.actions a { padding-block: .75rem }
+.actions a:first-child {
+  color: #090f06;
+  padding: .6rem 1rem;
+  border-radius: .2rem;
+  background: var(--ink);
+}
+.actions a:first-child:hover { background: #fff }
+
+/* Use the two registered exposures of a single camera frame. */
+.receiver {
+  position: absolute;
+  z-index: -1;
+  width: 62%;
+  aspect-ratio: 8 / 5;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url("cam-tug.webp") top / 100% 200%;
+  mask-image: linear-gradient(90deg, transparent, black 46%),
+              linear-gradient(transparent, black 26%, black 84%, transparent);
+  mask-composite: intersect;
+}
+.receiver::before, .receiver::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.receiver::before {
+  background: inherit;
+  background-position: bottom;
+  opacity: 0;
+}
+.receiver::after {
+  background: repeating-linear-gradient(#0003 0 1px, transparent 1px 4px);
+}
+.receiver svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 1px 2px black);
+}
+.reticle { transform: translate(549px, 334px) }
+.readout {
+  position: absolute;
+  right: 9%;
+  bottom: 19%;
+  text-transform: uppercase;
+  font-size: clamp(.75rem, 1.4vw, .95rem);
+  letter-spacing: .08em;
+}
+.readout::after {
+  content: "Last frame";
+  padding-left: .85em;
+  margin-left: .85em;
+  border-left: 1px solid var(--link);
+}
+
+/* One brief search, then leave the last image in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .reticle { animation: search 4.5s ease-in-out }
+  .receiver::before { animation: thermal 4.5s ease-out }
+  .readout::after { animation: searching 4.5s step-end }
+  @keyframes search {
+    0% { transform: translate(400px, 269px) scale(1.8) }
+    34% { transform: translate(575px, 340px) scale(1.2) }
+    61% { transform: translate(528px, 328px) scale(1.4) }
+    83% { transform: translate(549px, 334px) }
+  }
+  @keyframes thermal {
+    0%, 28%, 89%, 100% { opacity: 0 }
+    40%, 70% { opacity: 1 }
+  }
+  @keyframes searching { from { content: "Searching" } }
+}
+
+@media (max-width: 42rem) {
+  .feature { display: grid; gap: 0 }
+  .receiver {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    margin-top: 1rem;
+    mask-image: linear-gradient(transparent, black 25%, black 85%, transparent);
+  }
+  .feature::after { display: none }
+}

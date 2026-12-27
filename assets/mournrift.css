@@ -1,0 +1,12 @@
+#mournrift .weather {
+  display: grid;
+  grid-template-columns: 8ch minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: .75em;
+}
+#mournrift .weather input { width: 100%; min-width: 0; margin: 0 }
+#mournrift .weather span { text-align: right; font-variant-numeric: tabular-nums }
+#mournrift .valley { cursor: grab; touch-action: none; user-select: none }
+#mournrift .valley:active { cursor: grabbing }
+#mournrift .valley:focus-visible { outline-offset: -4px }
+#mournrift .stage img { display: block; width: 100%; height: 100%; object-fit: cover }

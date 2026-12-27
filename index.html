@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/r0whammer/; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>r0whammer.dev — Projects</title>
-  <meta name="description" content="I’m r0whammer. Explore my projects in network analysis, NixOS, Rust verification, 3D mapping and game development.">
-  <link rel="icon" href="assets/icon.svg">
+  <meta name="description" content="I’m r0whammer. Explore my projects in network analysis, NixOS, 3D mapping and game development.">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/henna.css">
+  <link rel="stylesheet" href="assets/mournrift.css">
+  <script defer src="assets/scenes.js"></script>
+  <script defer src="assets/activity.js"></script>
+  <script defer src="assets/feeds.js"></script>
+  <script defer src="assets/henna.js"></script>
+  <script defer src="assets/haenix.js"></script>
+  <script defer src="assets/verimap.js"></script>
+  <script defer src="assets/mournrift.js"></script>
+  <script defer src="assets/guestbook.js"></script>
 </head>
 <body>
   <header class="intro" id="top" tabindex="-1">
@@ -23,10 +34,13 @@
     <div class="fold expanded">
       <div class="clip">
         <div class="feature">
-          <video class="scene" aria-hidden="true" width="960" height="600"
-            autoplay muted loop playsinline disablepictureinpicture preload="none" poster="assets/feeds.webp">
-            <source src="assets/feeds.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-          </video>
+          <canvas class="scene" width="960" height="600" aria-hidden="true"></canvas>
+          <noscript>
+            <video class="scene" aria-hidden="true" width="960" height="600"
+              autoplay muted loop playsinline disablepictureinpicture preload="none" poster="assets/feeds.webp">
+              <source src="assets/feeds.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+          </noscript>
           <div class="copy">
             <h1><img src="assets/wordmark.svg" width="208" height="20" alt="r0whammer.dev"></h1>
             <p class="description">I build tools for networks, NixOS and Rust. I’m also making a game.</p>
@@ -48,7 +62,7 @@
             <a class="row" href="#henna">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 17h6l4-12 7 22 5-15 3 5h5"/></svg>
               <span class="name">Henna</span>
-              <span class="brief">From one process to 5,120 devices.</span>
+              <span class="brief">Trace network traffic back to a process.</span>
               <span class="meta">Blood</span>
             </a>
           </h3>
@@ -63,7 +77,7 @@
               <div class="copy">
                 <p class="eyebrow">Blood · Simulated data</p>
                 <h3><a class="collapse" href="#top" title="Return to overview">Henna<span class="sr-only">, collapse and return to the overview</span></a></h3>
-                <p class="description">Inspect processes on one device, explore packet captures across a network, or find one harbor camera among 5,120 devices.</p>
+                <p class="description">Follow traffic between devices on the dock. Select one to inspect its processes and analyze its packets.</p>
                 <div class="actions">
                   <a href="https://github.com/r0whammer/henna">View on GitHub ↗</a>
                 </div>
@@ -128,38 +142,6 @@
                 <p class="description">I’m building a way to scan indoor and outdoor spaces with your phone. Switch between a 2D map and a 3D view of the same place.</p>
                 <div class="actions">
                   <a href="https://github.com/r0whammer/verimap">View on GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="entry" id="lemmakit" tabindex="-1">
-        <div class="fold compact">
-          <h3 class="summary">
-            <a class="row" href="#lemmakit">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3H4v26h6M22 3h6v26h-6M9 16l5 5 9-11"/></svg>
-              <span class="name">LemmaKit</span>
-              <span class="brief">Keep Lean proofs in sync with Rust.</span>
-              <span class="meta">Rust / Lean</span>
-            </a>
-          </h3>
-        </div>
-        <div class="fold expanded">
-          <div class="clip">
-            <div class="feature">
-              <video class="scene" aria-hidden="true" width="800" height="500"
-                autoplay muted loop playsinline disablepictureinpicture preload="none" poster="assets/lemmakit.webp">
-                <source src="assets/lemmakit.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-              </video>
-              <div class="copy">
-                <p class="eyebrow">Rust / Lean</p>
-                <h3><a class="collapse" href="#top" title="Return to overview">LemmaKit<span class="sr-only">, collapse and return to the overview</span></a></h3>
-                <p class="description">After a Rust refactor, LemmaKit checks whether your Lean proofs still apply and flags changes to what they guarantee.</p>
-                <div class="actions">
-                  <a href="https://github.com/r0whammer/lemmakit">View on GitHub ↗</a>
-                  <a href="https://crates.io/crates/lemmakit">crates.io ↗</a>
                 </div>
               </div>
             </div>

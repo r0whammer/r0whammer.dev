@@ -1,0 +1,472 @@
+/* The video and device map share one uncropped frame, including before launch. */
+@media (min-width: 42.01rem) {
+  #projects #henna .scene, #henna .feature > .hn-traces {
+    width: 46%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    right: 3%;
+    bottom: 0;
+    margin-block: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 9%);
+  }
+  #henna .feature:not(.interacting) .copy { width: 49% }
+}
+/* The same overlay aligns with the idle video and the open device map. */
+.hn-traces {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  pointer-events: none;
+  container-type: inline-size;
+  opacity: 0;
+}
+.hn-traces.hn-lit { opacity: 1 }
+/* Reveal the whole set of targets before the pointer settles on one. */
+@media (any-hover: hover) {
+  #henna .feature:has(> .scene:hover, .launch:hover) > .hn-traces { opacity: 1 }
+}
+#henna .feature:has(.launch:focus-visible) > .hn-traces { opacity: 1 }
+.feature > .hn-traces:not(.hn-lit) circle { opacity: .68 }
+.interacting > .hn-traces { display: none }
+.hn-traces svg { display: block; width: 100%; height: 100% }
+.hn-traces :is(path, circle) { vector-effect: non-scaling-stroke }
+.hn-traces g path:last-child {
+  stroke: #ddffb9;
+  stroke-width: 1.75px;
+  filter: drop-shadow(0 0 3px #b8ff7e);
+  opacity: 0;
+}
+.hn-traces g.hn-lit path:last-child { opacity: .92 }
+.hn-traces circle {
+  stroke: #d5ffae;
+  stroke-width: 1.5px;
+  opacity: 0;
+}
+.hn-traces .hn-neighbor { opacity: 1; fill: #abff6540 }
+.hn-traces .hn-point {
+  r: 22px;
+  stroke: #efffdb;
+  fill: #deffbc52;
+  filter: drop-shadow(0 0 4px #b8ff7e);
+}
+.hn-traces span:not(:empty) {
+  position: absolute;
+  top: 2%;
+  left: 9%;
+  color: #eeffdd;
+  background: #020600df;
+  font-size: clamp(.73rem, 3.25cqw, 1rem);
+  line-height: 1.4;
+  padding: .1em .5em;
+  border-left: 2px solid var(--link);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hn-traces, .hn-traces g path:last-child, .hn-traces circle { transition: opacity .14s }
+}
+/* Reserve the height of the details controls so the scene stays put. */
+#henna .controls {
+  min-height: calc(6.1rem + 1.4em);
+  justify-content: center;
+}
+.hn-subject:not([hidden]) {
+  display: flex;
+  gap: .8em;
+  align-items: center;
+  font-weight: 700;
+}
+.hn-subject::before {
+  content: "";
+  order: 1;
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.hn-subject span:last-child {
+  order: 2;
+  font-size: .92em;
+  color: var(--link);
+  font-weight: 400;
+}
+.hn-tools:not([hidden]) {
+  display: grid;
+  gap: .7rem;
+}
+.hn-filter {
+  display: flex;
+  min-height: 2.35rem;
+  align-items: stretch;
+  gap: .4rem;
+}
+.hn-filter :is(select, input) {
+  flex: 1;
+  min-width: 0;
+  background: #080e06;
+  color: var(--ink);
+  border: 1px solid #536447;
+  border-radius: 3px;
+  padding: .4rem .5rem;
+  font: inherit;
+  font-size: .875rem;
+}
+.hn-filter input::placeholder { color: var(--text); font-size: .85rem }
+@media (pointer: coarse) {
+  .hn-filter input { font-size: 1rem }
+}
+.hn-filter button { min-width: 2.35rem; font-size: 1.2rem; line-height: 1 }
+.hn-tabs button { padding-inline: .5rem }
+.hn-view [hidden], .hn-filter [hidden] { display: none }
+.hn-view, .hn-view img, .hn-dock, .hn-scene, .hn-details {
+  position: absolute;
+  inset: 0;
+}
+.hn-view {
+  background: #080e06;
+  font-size: clamp(.74rem, 1.25vw, .95rem);
+  font-variant-numeric: tabular-nums;
+}
+.hn-view img, .hn-dock {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hn-dock { opacity: 0 }
+.hn-dock.playing { opacity: 1 }
+.hn-scene { container-type: inline-size }
+.hn-scene button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px));
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+/* On small screens, offset neighboring hit areas but keep the markers
+   centered on the crane, quay lights and switch. */
+.hn-scene [value="Wind sensor"] { --dy: min(0px, 4.375cqw - 22px) }
+.hn-scene [value="Crane PLC"] { --dy: max(0px, 22px - 4.375cqw) }
+.hn-scene [value="West cam"] {
+  --dy: max(0px, 44px - 10.375cqw);
+  --dx: min(0px, 14.125cqw - 44px);
+}
+.hn-scene [value="East cam"] { --dx: min(0px, 6.6875cqw - 22px) }
+.hn-scene [value="Router"] { --dx: max(0px, 22px - 6.6875cqw) }
+.hn-scene button span {
+  position: absolute;
+  left: calc(50% - var(--dx, 0px));
+  top: calc(50% - var(--dy, 0px));
+  translate: -50% -50%;
+  pointer-events: none;
+  width: clamp(11px, 2.75cqw, 14px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#f1ffdd 25%, #050c04 30%);
+  border: 1.5px solid #ddf9be;
+  box-shadow: 0 0 0 1.5px #010600, 0 0 9px #bfff7aab;
+}
+.hn-scene [value="Switch"] span { border-radius: 0 }
+.hn-scene .hn-active span {
+  background: #eaffd3;
+  border-color: #101e0a;
+  box-shadow: 0 0 0 1px #d9f5c4, 0 0 11px 2px #c7ff99c2;
+}
+.hn-scene .hn-active span::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  background:
+    linear-gradient(var(--ink) 0 0) left top,
+    linear-gradient(var(--ink) 0 0) right top,
+    linear-gradient(var(--ink) 0 0) left bottom,
+    linear-gradient(var(--ink) 0 0) right bottom;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1.5px;
+}
+.hn-readout {
+  position: absolute;
+  left: 64%;
+  top: 60%;
+  cursor: pointer;
+  display: grid;
+  font-size: clamp(.77rem, 3.6cqw, 1.15rem);
+  line-height: 1.4;
+  color: var(--ink);
+  text-shadow: 0 1px 4px #000;
+}
+.hn-readout:hover strong { text-decoration: underline; text-underline-offset: .15em }
+.hn-readout span { font-size: .88em; color: var(--link) }
+/* The short leader from the pinned camera in the original loop. */
+.hn-readout[for="hn-HB-CAM-017"]::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 1cqw);
+  top: .62em;
+  height: 1px;
+  width: 5cqw;
+  background: var(--link);
+  transform: rotate(46deg);
+  transform-origin: right;
+}
+.hn-details {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) max(20%, 2.65rem);
+  background: linear-gradient(#010800af, #020902ce 66%, #000 100%);
+}
+.hn-view output {
+  grid-row: 2;
+  margin-inline: 5%;
+  border-top: 1px solid #b6de9580;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hn-scene, .hn-details { animation: reveal .22s ease-out both }
+  .hn-dock { transition: opacity .16s }
+}
+.hn-view output, .hn-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  text-shadow: 0 1px 3px black;
+}
+.hn-view output span { color: var(--link); font-weight: 400 }
+.hn-traffic {
+  display: grid;
+  grid-template-rows: 45% 50%;
+}
+.hn-link { gap: .6em; color: var(--ink); margin-inline: 5% }
+.hn-link i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--link);
+}
+.hn-link i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  top: -2px;
+  background: var(--ink);
+  box-shadow: 0 0 8px 1px var(--link);
+}
+.hn-link i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hn-link i::before { animation: hn-flow 1.8s linear infinite }
+  @keyframes hn-flow { from { left: 0 } to { left: 95% } }
+}
+.hn-bars {
+  background: repeating-linear-gradient(0deg, #aece960f 0 1px, transparent 1px 25%);
+  display: flex;
+  align-items: end;
+  gap: 1px;
+  cursor: crosshair;
+  margin-inline: 5%;
+}
+.hn-bars i { flex: 1; background: #adcd8f92 }
+.hn-bars .hn-preview {
+  background: var(--link);
+  box-shadow: 0 0 6px #cfff9b8c;
+}
+.hn-bars .hn-current { background: #f1ffdb; box-shadow: 0 0 8px var(--link) }
+.hn-jobs {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  padding: 3% 5%;
+  gap: 3%;
+}
+.hn-jobs button {
+  display: grid;
+  grid-template-columns: 1fr 35% 1fr;
+  align-items: center;
+  text-align: right;
+  min-height: 0;
+  padding: 0 .6em;
+  font-size: inherit;
+}
+.hn-jobs span { text-align: left }
+.hn-jobs svg {
+  width: 100%;
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1.65;
+}
+
+/* The analyzer stays in the expanded Henna panel, below the chart. */
+.hn-open {
+  align-self: flex-start;
+  color: var(--link);
+  background: transparent;
+}
+.hn-analyzer {
+  grid-area: 2 / 1;
+  margin: 0 var(--gutter) 3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  container-type: inline-size;
+  font-size: clamp(.78rem, 1.25vw, .9rem);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 44rem) {
+  .hn-analyzer { grid-row: 3 }
+}
+.hn-analyzer [hidden] { display: none }
+.hn-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  margin-bottom: 1rem;
+}
+.hn-heading h4 { margin: 0; font-size: 1.25em }
+.hn-count { color: var(--link) }
+.hn-heading input {
+  font: inherit;
+  margin-left: auto;
+  width: min(100%, 34ch);
+  min-width: 0;
+  background: #080e06;
+  border: 1px solid #536447;
+  border-radius: 3px;
+  min-height: 2.35rem;
+  padding: .4rem .55rem;
+}
+.hn-heading input::placeholder { color: var(--text) }
+.hn-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3cqw, 2rem);
+}
+.hn-list, .hn-inspector { min-width: 0 }
+.hn-columns, .hn-rows button {
+  display: grid;
+  grid-template-columns: 4ch 8.5ch minmax(10ch, 1fr) 9ch 5ch;
+  align-items: center;
+  column-gap: .7ch;
+  white-space: nowrap;
+  text-align: left;
+  padding: 0 .55em;
+}
+.hn-columns {
+  height: 2.5em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  color: var(--link);
+  border-block: 1px solid var(--line);
+}
+.hn-columns span:last-child, .hn-rows span:last-child { text-align: right }
+.hn-columns, .hn-rows { scrollbar-gutter: stable }
+.hn-rows {
+  position: relative;
+  overflow-y: auto;
+  height: 18em;
+  scrollbar-width: thin;
+  scrollbar-color: #637955 #10170b;
+}
+.hn-rows button {
+  color: var(--text);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  height: 3em;
+  min-height: 0;
+  background: none;
+  border-bottom: 1px solid #1d2619;
+}
+.hn-rows button:hover { color: var(--ink); background: #10190d }
+.hn-rows button[aria-selected="true"] {
+  color: #edffdc;
+  background: #23331c;
+  box-shadow: inset 3px 0 var(--link);
+}
+.hn-rows button.hn-preview {
+  color: #edffdc;
+  background-color: #1c2d16;
+  outline: 1px solid #98bb7b;
+  outline-offset: -1px;
+}
+.hn-jobs button:is(:hover, :focus-visible) svg {
+  stroke: #e7ffca;
+  filter: drop-shadow(0 0 3px #b3d59a73);
+}
+.hn-rows button:focus-visible { outline-offset: -2px }
+.hn-inspector {
+  align-self: start;
+  padding: .9em 1em;
+  background: linear-gradient(125deg, #0c1309, #050805);
+  border: 1px solid var(--line);
+}
+.hn-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25em;
+}
+.hn-summary span { color: var(--link) }
+.hn-route { margin-top: .25em; color: var(--text) }
+.hn-layers {
+  display: flex;
+  gap: .4em;
+  margin-block: 1em .8em;
+}
+.hn-layers button { flex: 1; padding: .35em .25em }
+.hn-inspector dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-auto-rows: 1.9em;
+  margin: 0;
+  min-height: 7.6em;
+}
+.hn-inspector dt { color: var(--text) }
+.hn-inspector dd { margin: 0; text-align: right }
+.hn-hex {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: .7em;
+  margin-top: .25em;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+.hn-hex code { font: inherit; color: var(--link) }
+.hn-empty { min-height: 20.5em; padding-top: 3rem; text-align: center; color: var(--text) }
+.hn-empty button { margin: .5rem; color: var(--ink) }
+@container (max-width: 635px) {
+  .hn-body { grid-template-columns: minmax(0, 1fr) }
+  .hn-heading input { width: 100%; margin: 0 }
+  .hn-rows { height: 12em }
+  .hn-empty { min-height: 36em }
+}
+@container (max-width: 320px) {
+  .hn-columns, .hn-rows button { grid-template-columns: 4ch 1fr 9ch 5ch }
+  :is(.hn-columns, .hn-rows button) span:nth-child(2) { display: none }
+  .hn-inspector { padding-inline: .6em }
+}
+@media (pointer: coarse) {
+  .hn-heading input { font-size: 1rem }
+  .hn-rows button { height: 2.75rem }
+  .hn-rows { height: 11rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hn-analyzer { animation: reveal .22s ease-out both }
+}
